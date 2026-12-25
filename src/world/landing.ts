@@ -22,7 +22,8 @@ function plank(index: number) {
   for (const [i, offset] of offsets.entries()) {
     const z = index * course + offset
     const x = Math.sqrt(radius ** 2 - z ** 2)
-    const y = Math.abs(offset) === half ? height - 0.004 : height
+    const edge = i === 0 || i === offsets.length - 1
+    const y = edge ? height - 0.004 : height
     for (const side of [-1, 1]) {
       pos.push(x * side, y, z)
       uv.push(side * x / 2.71 + 0.5, 0.5 + offset / 1.35 + index * 0.179)

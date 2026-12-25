@@ -40,7 +40,7 @@ The four landscapes are imagined views inspired by Lake Como, the Hudson River, 
 Use Node.js 24 and npm.
 
 ```sh
-npm ci
+npm ci --ignore-scripts
 npm run dev
 ```
 

@@ -19,6 +19,7 @@ try {
   await stage.ready()
   view.attach(stage)
   immersion = new Immersion(stage, view, concert)
+  immersion.connect()
   byId('concert').classList.add('ready')
 } catch (error) {
   console.error('Unable to load the 3D world', error)

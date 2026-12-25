@@ -18,6 +18,9 @@ export class Immersion {
     this.view = view
     this.concert = concert
     this.panel = new SpatialPanel(stage, view, concert)
+  }
+
+  connect() {
     this.button.onclick = () => void this.enter()
     const xr = navigator.xr
     if (xr) {
