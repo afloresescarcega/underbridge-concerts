@@ -1,0 +1,27 @@
+{
+  "name": "underbridge-concerts",
+  "version": "1.0.0",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test": "node --experimental-strip-types --test tests/*.test.ts",
+    "test:browser": "playwright test",
+    "check": "npm test && npm run build && npm run test:browser"
+  },
+  "dependencies": {
+    "@fontsource-variable/dm-sans": "^5.3.1",
+    "@fontsource/instrument-serif": "^5.3.1",
+    "three": "^0.188.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.1",
+    "@types/node": "^26.6.12",
+    "@types/three": "^0.188.0",
+    "@types/webxr": "^0.5.24",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6"
+  }
+}

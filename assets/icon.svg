@@ -1,4 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="14" fill="#2563eb"/>
-  <text x="32" y="32" dy="0.35em" text-anchor="middle" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="26" font-weight="600" fill="#ffffff">UC</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 96 96" fill="none">
+  <rect width="96" height="96" rx="22" fill="#241c24"/>
+  <g stroke="#ffdda6" stroke-width="3" stroke-linecap="round">
+    <path d="M14 54a34 34 0 0 1 68 0M22 54a26 26 0 0 1 52 0M30 54a18 18 0 0 1 36 0"/>
+    <path d="M13 54h70M20 61h15m7 0h35M28 68h26m6 0h9M39 75h18"/>
+  </g>
 </svg>

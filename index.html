@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#151119">
+    <meta name="description" content="An endless solo saxophone concert beneath vaulted stone arches. Watch the water move with the music in a browser or enter WebXR on Apple Vision Pro.">
+    <link rel="icon" type="image/svg+xml" href="/assets/icon.svg">
+    <title>Underbridge Concerts</title>
+  </head>
+  <body>
+    <main id="concert" aria-label="Underbridge Concerts">
+      <div class="poster" id="poster"></div>
+      <canvas id="world" aria-label="Panoramic view from under a stone bridge. Drag to look around."></canvas>
+      <div id="shade"></div>
+      <div id="controls">
+        <header>
+          <h1 class="brand">
+            <svg class="mark" viewBox="0 0 48 40" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" aria-hidden="true">
+              <path d="M3 24a21 21 0 0 1 42 0M8 24a16 16 0 0 1 32 0M13 24a11 11 0 0 1 22 0"/>
+              <path d="M2 24h44M6 28.6h10m4 0h22M11 33h16m4 0h6M18 37.2h12"/>
+            </svg>
+            <span>Underbridge <em>Concerts</em></span>
+          </h1>
+          <nav aria-label="Viewing controls">
+            <button id="gallery" class="glass pill" aria-label="Scenes" aria-haspopup="dialog" aria-expanded="false" aria-controls="scenes">
+              <span data-icon="gallery"></span><span class="nav-title">Scenes</span>
+            </button>
+            <button id="enter" disabled class="glass pill" aria-label="Enter VR" aria-describedby="xr-help">
+              <span data-icon="headset"></span>Enter VR
+            </button>
+            <button id="fullscreen" class="glass round" aria-label="Full screen" title="Full screen (F)" data-icon="expand"></button>
+          </nav>
+        </header>
+
+        <button id="center" class="glass pill" hidden data-action="reset">
+          <span data-icon="compass"></span>Recenter
+        </button>
+
+        <footer>
+          <div class="details" aria-live="polite" aria-atomic="true">
+            <div class="eyebrow"><span id="scene-count">Scene 01</span><span class="rule"></span><span id="location">Lake Como</span></div>
+            <h2 id="scene-name">Afterglow</h2>
+          </div>
+          <div class="transport" role="group" aria-label="Concert controls">
+            <button id="prev" class="plain step" aria-label="Previous scene" title="Previous scene (←)" data-icon="previous"></button>
+            <button id="play" class="play" aria-label="Play concert" title="Play concert (Space)" data-icon="play"></button>
+            <button id="next" class="plain step" aria-label="Next scene" title="Next scene (→)" data-icon="next"></button>
+          </div>
+          <div class="sound" role="group" aria-label="Audio settings">
+            <button id="mute" aria-label="Mute" title="Mute (M)" class="plain" data-icon="volume"></button>
+            <input id="volume" aria-label="Volume" type="range" min="0" max="100" value="76">
+            <span class="divider"></span>
+            <button id="settings" class="plain" aria-label="Concert settings" title="Concert settings" aria-expanded="false" aria-controls="mix" aria-haspopup="dialog" data-icon="sliders"></button>
+          </div>
+        </footer>
+      </div>
+      <dialog id="mix" class="panel" aria-labelledby="mix-title">
+        <div class="panel-header">
+          <h3 id="mix-title">Concert settings</h3>
+          <button type="button" class="plain close" aria-label="Close settings" data-icon="close"></button>
+        </div>
+        <div class="mix-rows">
+          <div class="field">
+            <label for="level">Volume</label><output for="level"></output>
+            <input id="level" type="range" min="0" max="100" value="76">
+          </div>
+          <div class="field">
+            <label for="echo">Bridge reverb</label><output for="echo"></output>
+            <input id="echo" type="range" min="0" max="100" value="68">
+          </div>
+          <div class="field">
+            <label for="air">Ambient sound</label><output for="air"></output>
+            <input id="air" type="range" min="0" max="100" value="35">
+          </div>
+          <label class="switch">Change scenes automatically<input type="checkbox" id="auto" role="switch" checked></label>
+          <label class="switch">Light trails<input type="checkbox" id="trails" role="switch" checked></label>
+        </div>
+        <button class="subtle" id="restore">Reset to defaults</button>
+      </dialog>
+      <dialog id="scenes" class="panel" aria-labelledby="scenes-title">
+        <div class="panel-header">
+          <h3 id="scenes-title">Scenes</h3>
+          <button type="button" class="plain close" aria-label="Close scenes" data-icon="close"></button>
+        </div>
+        <div id="choices"></div>
+      </dialog>
+      <dialog id="headset" class="panel" aria-labelledby="vr-title">
+        <div class="panel-header">
+          <h3 id="vr-title">Listen in VR</h3>
+          <button type="button" class="plain close" aria-label="Close VR instructions" data-icon="close"></button>
+        </div>
+        <p id="xr-help">Open this page in Safari on Apple Vision Pro, then select <b>Enter VR</b>. Pinch anywhere to bring up the concert controls.</p>
+        <p id="xr-detail">This browser can play the concert in a window. Drag the view to look around.</p>
+        <button id="copy" class="glass pill"><span data-icon="link"></span><span>Copy link</span></button>
+      </dialog>
+      <div id="status" role="status" aria-live="polite"></div>
+    </main>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

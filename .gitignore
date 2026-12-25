@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.work/
+test-results/
+playwright-report/
+.scannerwork/
+.sonar/
+.DS_Store
+*.local
